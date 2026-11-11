@@ -63,6 +63,7 @@ The DWIM behaviour of this command is as follows:
   (text-mode-ispell-word-completion nil)
   (read-extended-command-predicate #'command-completion-default-include-p)
   (mode-line-format (delq 'mode-line-modes mode-line-format))
+  (dabbrev-case-replace nil)
   (ibuffer-expert t)
   (ibuffer-saved-filter-groups
    '(("default"
