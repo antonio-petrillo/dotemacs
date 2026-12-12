@@ -42,7 +42,7 @@
 (elpaca elpaca-use-package
   (elpaca-use-package-mode))
 
-(when (eq system-type 'window-nt)
+(when is-windows
   (setq elpaca-queue-limit 30))
 
 (provide 'elpaca-setup)

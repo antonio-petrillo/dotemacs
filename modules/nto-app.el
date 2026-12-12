@@ -1,4 +1,11 @@
 ;; nto-app.el -*- lexical-binding: t; -*-
+;; Dependencies
+;; | OS      | Package          | Note                                                                            |
+;; |---------|------------------|---------------------------------------------------------------------------------|
+;; | Windows | hledger          | available in winget                                                             |
+;; | Windows | pdf-tools-server | install in msys2 ucrt ' pacman -S mingw-w64-ucrt-x86_64-emacs-pdf-tools-server' |
+;; | Linux   | cmake            | used to compile pdf-tools                                                       |
+;; | Linux   | hledger          | available in most of package manager                                            |
 
 (use-package pdf-tools
   :ensure t

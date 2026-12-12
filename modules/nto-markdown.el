@@ -1,7 +1,11 @@
 ;; nto-markdown.el -*- lexical-binding: t; -*-
 
+(use-package edit-indirect
+  :ensure t)
+
 (use-package markdown-mode
   :ensure t
+  :after edit-indirect
   :defer t
   :custom
   (markdown-fontify-code-blocks-natively t)

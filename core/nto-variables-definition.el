@@ -1,5 +1,9 @@
 ;; nto-variables-definition.el -*- lexical-binding: t; -*-
 
+(defvar is-linux (eq system-type 'gnu/linux))
+(defvar is-windows (eq system-type 'windows-nt))
+(defvar is-wsl (and (eq system-type 'gnu/linux) (getenv "WSLENV")))
+
 (setq user-mail-address "antonio.petrillo4@studenti.unina.it"
       user-full-name "Antonio Petrillo")
 

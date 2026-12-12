@@ -15,7 +15,6 @@
 (require 'nto-move-around)
 (require 'nto-org)
 (require 'nto-markdown)
-(require 'nto-typst)
 (require 'nto-latex)
 (require 'nto-app)
 (require 'nto-ui)

@@ -1,9 +1,5 @@
 ;; os-setup.el -*- lexical-binding: t; -*-
 
-(defvar is-linux (eq system-type 'gnu/linux))
-(defvar is-windows (eq system-type 'windows-nt))
-(defvar is-wsl (and (eq system-type 'gnu/linux) (getenv "WSLENV")))
-
 (when (and is-windows
 	   (not (eq (pwd) "c:/Program Files/Emacs")))
   (cd (getenv "HOME"))

@@ -1,51 +1,53 @@
 ;; nto-latex.el -*- lexical-binding: t; -*-
+;; Dependencies:
+;; | OS      | Package       | Note                                 |
+;; |---------|---------------|--------------------------------------|
+;; | Windows | miktek        | install through winget MiKTeK.MiKTeK |
+;; | Linux   | texlive       | latex compiler                       |
+;; | Linux   | texlive-extra | latex compiler                       |
+;;
+;; In miktex install the additional package preview
 
 (use-package auctex
   :ensure t
   :defer t
-  :init
-  (setq TeX-view-program-selection '((output-pdf "PDF Tools"))
-        TeX-source-correlate-start-server t)
+  :hook ((LaTeX-mode . LaTeX-math-mode)
+         (LaTeX-mode . turn-on-reftex)
+         (LaTeX-mode . visual-line-mode)
+         (LaTeX-mode . LaTeX-preview-setup))
   :config
-  (setq TeX-auto-save t
+  (setq TeX-auto-local ".auctex-auto"
+        TeX-auto-local ".auctex-style"
+        TeX-auto-save t
         TeX-parse-self t
-        reftex-plug-into-AUCTeX t)
+        TeX-save-query nil
+        TeX-PDF-mode t
+        TeX-source-correlate-mode t
+        TeX-source-correlate-method 'synctex
+        TeX-source-correlate-start-server nil
+        TeX-clean-confirm nil
+        TeX-command-extra-options "-output-directory=build"
+        preview-auto-cache-preamble nil
+        preview-auto-reveal t)
 
-  (setq-default TeX-master nil)
+  (add-hook 'TeX-after-compilation-finished-functions
+            #'TeX-revert-document-buffer)
 
-  (add-hook 'LaTeX-mode-hook 'TeX-source-correlate-mode)
-  (add-hook 'LaTeX-mode-hook 'visual-line-mode)
-  (add-hook 'LaTeX-mode-hook 'flyspell-mode)
-  (add-hook 'LaTeX-mode-hook 'LaTeX-math-mode)
-  (add-hook 'LaTeX-mode-hook 'turn-on-reftex))
+  (setq-default preview-scale 1.4
+                preview-scale-function
+                (lambda () (* (/ 10.0 (preview-document-pt)) preview-scale)))
 
-(use-package cdlatex
-  :ensure t
-  :defer t
-  :after latex
-  :hook ((LaTeX-mode . cdlatex-mode)
-         (Latex-Mode . cdlatex-electricindex-mode))
-  :bind (:map cdlatex-mode-map
-              ("<tab>" . cdlatex-tab)))
+  (setq-local TeX-master nil))
 
 (use-package adaptive-wrap
   :ensure t
-  :defer t
-  :hook (Latex-Mode . adaptive-wrap-prefix-mode)
-  :init (setq-default adaptive-wrap-extra-indent 0))
-
-(defun nto--latex-live-preview ()
-  (interactive)
-  (auctex-cont-latexmk-mode)
-  (TeX-command-sequence t t))
-
-(use-package auctex-cont-latexmk
-  :ensure t
-  :defer t)
+  :hook (LaTeX-mode . adaptive-wrap-prefix-mode)
+  :init
+  (setq-default adaptive-wrap-extra-indent 0))
 
 (use-package evil-tex
   :ensure t
-  :hook (LaTeX-mode . evil-tex-mode)
-  :defer t)
+  :hook
+  (LaTeX-mode . evil-tex-mode))
 
 (provide 'nto-latex)
