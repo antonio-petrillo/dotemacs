@@ -7,7 +7,7 @@
 	("C-i" . #'corfu-complete)
 	("C-n" . #'corfu-next)
 	("C-p" . #'corfu-previous)
-	("RET" . #'corfu-insert)
+	("C-<return>" . #'corfu-insert)
 	("C-q" . #'corfu-quick-complete)
 	("M-C-SPC" . corfu-insert-separator))
   :init

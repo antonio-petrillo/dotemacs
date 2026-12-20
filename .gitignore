@@ -4,3 +4,4 @@ org-persist/
 tree-sitter/
 /tramp
 server/
+*.eld

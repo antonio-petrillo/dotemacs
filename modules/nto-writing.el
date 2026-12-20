@@ -43,6 +43,7 @@
     (cl-pushnew rotate-symbols rotate-text-symbols)))
 
 (use-package jinx
+  :if (not is-windows)
   :ensure t
   :defer t
   :hook ((org-mode . jinx-mode)

@@ -3,7 +3,7 @@
 (when (and is-windows
 	   (not (eq (pwd) "c:/Program Files/Emacs")))
   (cd (getenv "HOME"))
-  (add-to-list 'exec-path "c:/msys64/ucrt64/bin"))
+  (add-to-list 'exec-path "c:/msys64/mingw64/bin"))
 
 (use-package exec-path-from-shell
   :if (not is-windows)

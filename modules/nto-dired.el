@@ -51,6 +51,8 @@
   (setq dired-omit-verbose nil
         dired-omit-files
         (concat dired-omit-files
+                "\\|^NTUSER.*\\'"
+                "\\|^ntuser.*\\'"
                 "\\|^\\..+$"
                 "\\|^\\.DS_Store\\'"
                 "\\|^flycheck_.*"

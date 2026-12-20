@@ -43,7 +43,7 @@
     (setq-local completion-at-point-functions
                 (cons #'tempel-expand completion-at-point-functions)))
 
-  (dolist ((mode '(conf prog org markdown typst-ts)))
+  (dolist (mode '(conf prog org markdown typst-ts))
     (let ((hook (intern (format "%s-mode-hook" (symbol-name mode)))))
       (add-hook hook #'nto--setup-capf-templ))))
 
